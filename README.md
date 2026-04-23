@@ -1,4 +1,4 @@
-# Notes — PWA с напоминаниями и уведомлениями в реальном времени
+# Notes
 
 Веб-приложение для управления заметками с поддержкой offline-режима, push-уведомлений и синхронизации между вкладками через WebSocket.
 
@@ -10,25 +10,6 @@
 | Бэкенд | Elysia, Bun, Socket.IO, web-push |
 | Протоколы | WebSocket (Socket.IO), Web Push API |
 
-## Структура проекта
-
-```
-f7b-sw/
-├── f7b-sw-fe/   # Фронтенд (Svelte + Vite)
-│   ├── src/
-│   │   ├── lib/
-│   │   │   ├── notes.svelte.ts   # Хранилище заметок (localStorage + socket)
-│   │   │   ├── socket.ts         # Socket.IO клиент
-│   │   │   ├── push.ts           # Web Push: подписка/отписка
-│   │   │   ├── HomePage.svelte   # Главная страница
-│   │   │   └── NoteItem.svelte   # Компонент заметки
-│   │   └── App.svelte
-│   └── public/
-│       └── sw.js                 # Service Worker (кэш + push)
-└── f7b-sw-be/   # Бэкенд (Elysia + Bun)
-    └── src/
-        └── index.ts              # HTTP + Socket.IO + web-push сервер
-```
 
 ## Функциональность
 
@@ -40,8 +21,8 @@ f7b-sw/
 
 ### WebSocket (Socket.IO)
 - При добавлении заметки все открытые вкладки мгновенно получают всплывающее сообщение
-- Событие `newTask` — обычная заметка
-- Событие `newReminder` — заметка с напоминанием (сервер планирует push)
+- Событие `newTask` - обычная заметка
+- Событие `newReminder` - заметка с напоминанием (сервер планирует push)
 
 ### Push-уведомления
 - Подписка через кнопку «Включить уведомления» (Web Push API, VAPID)
@@ -52,25 +33,25 @@ f7b-sw/
 
 ### Offline-режим
 - Service Worker кэширует оболочку приложения (App Shell)
-- Статика (иконки, CSS, JS) — стратегия Cache First
-- Навигация — стратегия Network First с fallback на кэш
+- Статика (иконки, CSS, JS) - стратегия Cache First
+- Навигация - стратегия Network First с fallback на кэш
 - Индикатор Online/Offline в шапке
 
 ## Запуск
 
 ```bash
-# Терминал 1 — бэкенд (порт 3001)
+# Терминал 1 - бэкенд (порт 3001)
 cd f7b-sw-be
 bun run dev
 
-# Терминал 2 — фронтенд (порт 5173, HTTPS)
+# Терминал 2 - фронтенд (порт 5173, HTTPS)
 cd f7b-sw-fe
 bun run dev
 ```
 
 Открыть: `https://localhost:5173`
 
-> Фронтенд работает на HTTPS (self-signed сертификат). Vite проксирует `/socket.io`, `/subscribe`, `/unsubscribe`, `/snooze`, `/vapid-public` на бэкенд, чтобы избежать блокировки mixed-content.
+> Фронтенд работает на HTTPS (self-signed сертификат).
 
 ## API бэкенда
 
